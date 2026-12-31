@@ -1,0 +1,8 @@
+{
+  "name": "takasense",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bangla-first, offline personal finance app that shows what is safe to spend until payday.",
+  "scripts": { "start": "node serve.mjs", "stamp": "node tools/stamp.mjs", "test": "node --test tests/*.test.mjs" }
+}

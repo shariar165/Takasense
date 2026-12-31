@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TakaSense money book</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="TakaSense puts rent, bills, bazar and Eid savings aside first, then shows what is safe to spend until payday. Free, in Bangla and English, and it works offline.">
+<meta name="theme-color" content="#c4122f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="band"><a class="brand" href="#top"><img src="icons/icon.svg" width="34" height="34" alt="">TakaSense</a>
+<nav aria-label="Main"><a href="#eid" data-bn="ঈদের প্রস্তুতি">Eid savings</a><a href="#salary" data-bn="বেতন">Salary</a><a href="#privacy" data-bn="গোপনীয়তা">Privacy</a><a href="#install" data-bn="ইনস্টল">Install</a></nav>
+<button id="lang" class="tongue" lang="bn">বাংলা</button></header>
+
+<main id="top">
+<section class="cover band"><svg class="thread" viewBox="0 0 220 640" preserveAspectRatio="none" aria-hidden="true"><path d="M70-10c-66 50 44 80-10 160s54 80 0 160 44 80 0 160 54 80 0 180M150-10c44 50-54 80-2 160s-54 80 0 160-44 80 2 160-54 80 0 180M110-10v660"/></svg>
+<div class="grid"><div class="pitch"><h1 data-bn="বেতন আসা পর্যন্ত কত টাকা নিরাপদে খরচ করতে পারেন, জেনে নিন">Know what you can safely spend until payday</h1>
+<p data-bn="টাকাসেন্স আগে ভাড়া, বিল, বাজার আর ঈদের টাকা আলাদা করে রাখে। তারপর যা থাকে, সেটাই দেখায়। ইন্টারনেট ছাড়াই চলে, আর হিসাব থাকে শুধু আপনার ফোনে।">TakaSense puts rent, bills, bazar and Eid money aside first. What remains is the number you see. It works without internet, and your records stay on your phone.</p>
+<div class="go"><a class="btn white" href="app/" data-bn="অ্যাপ খুলুন">Open the app</a><a class="btn ghost" href="app/?demo" data-bn="বানানো হিসাব দিয়ে দেখুন">Try it with made-up records</a></div>
+<p class="fine" data-bn="বিনা মূল্যে। অ্যাকাউন্ট খুলতে হয় না।">Free. No account needed.</p></div>
+<div class="book"><div class="leaf"><p class="head"><span data-bn="এই মাসের খাতা">This month's page</span><small data-bn="উদাহরণ, টাকা বদলে দেখুন">Example. Change any amount.</small></p><ul id="rows"></ul>
+<div class="sum"><span data-bn="নিরাপদে খরচযোগ্য">Safe to spend</span><output id="safe"></output></div><p id="perday" class="fine"></p></div>
+<svg class="flowers" viewBox="0 0 200 130" aria-hidden="true"><g id="fl"></g></svg></div></div></section>
+
+<section class="split band"><h2 data-bn="ব্যালেন্সের সব টাকা খরচের টাকা নয়">Your balance is not your spending money</h2><p class="wide" id="splitline"></p><div id="bar" role="img"></div><ul id="legend"></ul></section>
+
+<section id="eid" class="eid band"><div class="grid"><div><h2 data-bn="ঈদ প্রতি বছর আসে। টাকাও যেন তৈরি থাকে।">Eid comes every year. The money for it can be ready.</h2>
+<p data-bn="ঈদ, কোরবানি, স্কুলে ভর্তি বা বিমার খরচ মাসে মাসে ভাগ হয়ে যায়। টাকা না দেওয়া পর্যন্ত এটি খরচ হিসেবে ধরা হয় না, শুধু আলাদা রাখা হয়।">Eid, Qurbani, school admission and insurance are spread over the months before them. Until you pay, the money is only set aside. It is not counted as spent.</p>
+<div class="ctl"><label for="cost" data-bn="কত টাকা লাগবে">How much it will cost</label><input id="cost" type="range" min="3000" max="60000" step="1000" value="18000"><output id="costOut"></output>
+<label for="mon" data-bn="কত মাস বাকি">Months left</label><input id="mon" type="range" min="1" max="12" value="6"><output id="monOut"></output></div></div>
+<div class="fill"><p class="huge" id="permonth"></p><div id="jars" aria-hidden="true"></div></div></div></section>
+
+<section id="salary" class="band"><div class="grid even"><div><h2 data-bn="বেতন একটি মাত্র সংখ্যা নয়">A salary is more than one number</h2><p data-bn="ভাতা, বোনাস, ওভারটাইম, বিনা বেতনে ছুটি, সব আলাদা থাকে। অফিস ঋণের কিস্তি কেটে নিলে ঋণ কমে, কিন্তু একই টাকা দ্বিতীয়বার খরচ হিসেবে ধরা হয় না।">Allowances, bonus, overtime and unpaid leave each have their own line. If your office cuts a loan installment, the loan goes down, and the same money is never counted twice.</p>
+<table id="slip"></table></div>
+<div><h2 data-bn="শুধু আপনার বিলগুলোই থাকে">Only the bills you really have</h2><p data-bn="নিজের বাড়ি হলে ভাড়া চাওয়া হয় না। কোথায় থাকেন বেছে নিন, তালিকা বদলে যাবে।">If you own your home, you are never asked for rent. Choose where you live and the list changes.</p><div id="homes" role="group"></div><ul id="bills" aria-live="polite"></ul></div></div></section>
+
+<section id="privacy" class="deep band"><h2 data-bn="আপনার হিসাব, আপনার কাছেই">Your records stay with you</h2><div class="four">
+<div><h3 data-bn="ইন্টারনেট লাগে না">No internet needed</h3><p data-bn="একবার খোলার পর লেখা, হিসাব আর প্রতিবেদন সবই অফলাইনে চলে।">After the first visit, recording, sums and reports all work offline.</p></div>
+<div><h3 data-bn="পিন বা ওটিপি চায় না">No PIN, no OTP</h3><p data-bn="ব্যাংক বা বিকাশে লগইন করতে হয় না। শুধু টাকার পরিমাণ লেখেন।">You never sign in to a bank or bKash. You only type amounts.</p></div>
+<div><h3 data-bn="কোথাও পাঠানো হয় না">Nothing is sent</h3><p data-bn="হিসাব থাকে এই ডিভাইসে। চাইলে পাসকোড দিয়ে এনক্রিপ্ট করতে পারেন।">Records are kept on this device. You can encrypt them with a passcode.</p></div>
+<div><h3 data-bn="ব্যাকআপ আপনার হাতে">You hold the backup</h3><p data-bn="ব্যাকআপ বা সিএসভি ফাইল নামিয়ে রাখুন। ফোন হারালে হিসাব ফেরানোর এটাই উপায়।">Save a backup or CSV file. If the phone is lost, that file is how you get your records back.</p></div></div></section>
+
+<section id="install" class="band"><div class="grid"><div><h2 data-bn="ফোনে রাখুন">Put it on your phone</h2><p data-bn="প্লে স্টোর লাগে না। ব্রাউজার থেকেই হোম স্ক্রিনে বসে যায়।">No app store is needed. It installs from the browser to your home screen.</p><div class="go"><button id="add" class="main" hidden data-bn="ইনস্টল করুন">Install TakaSense</button><a class="btn main" href="app/" data-bn="অ্যাপ খুলুন">Open the app</a></div></div>
+<dl class="how"><dt data-bn="অ্যান্ড্রয়েড">Android</dt><dd data-bn="ক্রোমে অ্যাপ খুলুন, মেনু থেকে Add to Home screen চাপুন।">Open the app in Chrome, then choose Add to Home screen from the menu.</dd><dt data-bn="আইফোন">iPhone</dt><dd data-bn="সাফারিতে খুলুন, Share চেপে Add to Home Screen চাপুন।">Open it in Safari, tap Share, then Add to Home Screen.</dd><dt data-bn="কম্পিউটার">Computer</dt><dd data-bn="ক্রোম বা এজের ঠিকানার ঘরে ইনস্টল চিহ্নে চাপুন।">In Chrome or Edge, press the install icon in the address bar.</dd></dl></div></section>
+</main>
+<footer class="band"><b>TakaSense</b><p data-bn="এটি একটি প্রোটোটাইপ। টাকাসেন্স হিসাবের খাতা ও পরিকল্পনার টুল, ব্যাংক বা বিনিয়োগ পরামর্শক নয়। এই পাতার সব টাকার অঙ্ক উদাহরণ।">This is a prototype. TakaSense is a record book and planner, not a bank or an investment adviser. All amounts on this page are examples.</p></footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
